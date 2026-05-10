@@ -22,12 +22,12 @@ const Header = () => {
       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 lg:h-20">
           <Link to="/" className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-lg flex items-center justify-center overflow-hidden">
-              <img src="/images/logo/media1.jpg" alt="G・MOTOロゴ" className="object-contain w-full h-full" />
+            <div className="w-[120px] h-[120px] rounded-lg flex items-center justify-center overflow-hidden">
+              <img src="/images/store/logo01.png" alt="G・MOTOロゴ" className="object-contain w-full h-full" />
             </div>
             <div>
-              <div className="text-xl font-bold text-gray-900">株式会社G・MOTO</div>
-              <div className="text-sm text-gray-600 hidden sm:block">高齢者の自立支援パートナー</div>
+              <img src="/images/store/logo02.png" alt="株式会社G・MOTO" className="h-8 md:h-10 object-contain" />
+              <div className="text-sm text-gray-600 hidden sm:block mt-1">高齢者の自立支援パートナー</div>
             </div>
           </Link>
 

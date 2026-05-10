@@ -65,7 +65,7 @@ const FacilitySlider = () => {
       image: tondabayashi
     },
     {
-      slug: 'gofuku',
+      slug: 'kureha',
       name: 'リハビス呉服',
       type: '介護予防フィットネス',
       address: '大阪府池田市室町７−３',
@@ -133,7 +133,7 @@ const FacilitySlider = () => {
       >
         {facilities.map((facility) => (
           <SwiperSlide key={facility.slug}>
-            {facility.slug === 'ikeda' || facility.slug === 'gofuku' ? (
+            {facility.slug === 'ikeda' ? (
               <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
                 <div className="relative h-56 overflow-hidden">
                   <img 

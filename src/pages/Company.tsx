@@ -71,7 +71,7 @@ const Company = () => {
               <div className="lg:w-1/3">
                 <div className="w-64 h-64 mx-auto bg-gray-200 rounded-full overflow-hidden">
                   <img
-                    src="/images/logo/media1.jpg"
+                    src="/images/store/daihyou.jpg"
                     alt="代表取締役 金城明雄"
                     className="w-full h-full object-cover"
                   />

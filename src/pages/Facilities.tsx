@@ -29,7 +29,7 @@ const Facilities = () => {
       slug: 'hirakata',
       name: 'リハプライド 枚方',
       type: 'リハビリ特化型デイサービス',
-      address: '大阪府枚方市田口3-4-1',
+      address: '大阪府枚方市田口3丁目4番1号',
       phone: '072-805-5888',
       capacity: '午前18名・午後18名',
       hours: `営業時間\n毎週：月曜日～金曜日　土曜は午前のみ営業\n1単位目：午前：　９：００ ～ １２：１５\n2単位目：午後：１３：３０ ～ １６：４５`,
@@ -50,9 +50,9 @@ const Facilities = () => {
 ]
     },
     {
-      slug: 'gofuku',
+      slug: 'kureha',
       name: 'リハビス呉服',
-      type: 'リハビリ特化型デイサービス',
+      type: '介護予防フィットネス',
       address: '大阪府池田市室町７−３',
       phone: '072-752-8133',
       capacity: '定員15名',
@@ -90,11 +90,121 @@ const Facilities = () => {
         </div>
       </section>
 
-      {/* 施設スライダー */}
-      <section className="py-16" data-component-name="Facilities">
+      {/* 施設一覧グリッド */}
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center mb-8">施設一覧</h2>
-          <FacilitySlider />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {facilities.map((facility) => (
+              <div key={facility.slug} className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
+                {/* 画像とタイプタグ */}
+                <div className="relative">
+                  <img src={facility.image} alt={facility.name} className="w-full h-56 object-cover" />
+                  <span className="absolute top-3 left-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded">
+                    {facility.type}
+                  </span>
+                </div>
+                {/* コンテンツ */}
+                <div className="p-6 flex flex-col flex-grow">
+                  <h3 className="font-bold text-lg mb-3">{facility.name}</h3>
+                  <div className="space-y-2 text-sm text-gray-700 mb-4">
+                    <div className="flex items-start gap-2">
+                      <MapPin className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                      <span>{facility.address}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-primary flex-shrink-0" />
+                      <span>{facility.phone}</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <Users className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                      <span>{facility.capacity}</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <Clock className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                      <span className="whitespace-pre-line">{facility.hours}</span>
+                    </div>
+                  </div>
+                  {/* 特徴 */}
+                  <div className="mb-4 flex-grow">
+                    <p className="font-bold text-sm mb-2">特徴</p>
+                    <div className="bg-orange-50 rounded p-3 text-xs text-gray-700">
+                      {facility.features.map((feature, idx) => (
+                        <div key={idx}>{feature}</div>
+                      ))}
+                    </div>
+                  </div>
+                  {/* ボタン */}
+                  <div className="flex gap-2 mt-auto">
+                    {facility.slug === 'ikeda' ? (
+                      <span className="flex-1 bg-gray-200 text-gray-500 text-center py-2 px-4 rounded text-sm font-semibold cursor-not-allowed">
+                        詳細を見る
+                      </span>
+                    ) : (
+                      <Link
+                        to={`/facilities/${facility.slug}`}
+                        className="flex-1 bg-primary text-white text-center py-2 px-4 rounded text-sm font-semibold hover:bg-opacity-90 transition"
+                      >
+                        詳細を見る
+                      </Link>
+                    )}
+                    <a
+                      href={`tel:${facility.phone}`}
+                      className="flex-1 bg-white border-2 border-primary text-primary text-center py-2 px-4 rounded text-sm font-semibold hover:bg-orange-50 transition"
+                    >
+                      電話する
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* サービス提供地域 */}
+      <section className="py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold mb-2">サービス提供地域</h2>
+            <p className="text-gray-600">以下の地域にお住まいの方にサービスを提供しています</p>
+          </div>
+          <div className="bg-white border rounded-xl p-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div>
+                <h3 className="font-bold text-primary mb-3">大阪市内</h3>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>・都島区</li>
+                  <li>・北区</li>
+                  <li>・福島区</li>
+                  <li>・中央区</li>
+                  <li>・東淀川区</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-bold text-primary mb-3">北河内地域</h3>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>・枚方市</li>
+                  <li>・寝屋川市</li>
+                  <li>・交野市</li>
+                  <li>・四条畷市</li>
+                  <li>・大東市</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-bold text-primary mb-3">南河内地域</h3>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>・富田林市</li>
+                  <li>・河内長野市</li>
+                  <li>・松原市</li>
+                  <li>・羽曳野市</li>
+                  <li>・藤井寺市</li>
+                </ul>
+              </div>
+            </div>
+            <div className="mt-6 bg-orange-50 rounded p-4 text-center text-sm text-primary">
+              その他の地域についても対応可能な場合がございます。お気軽にお問い合わせください。
+            </div>
+          </div>
         </div>
       </section>
 
